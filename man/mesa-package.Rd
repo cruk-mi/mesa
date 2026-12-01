@@ -75,6 +75,7 @@ exampleTumourNormal \%>\%
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://bioconductor.org/packages/mesa}
   \item \url{https://github.com/cruk-mi/mesa}
   \item \url{https://cruk-mi.github.io/mesa/}
   \item Report bugs at \url{https://github.com/cruk-mi/mesa/issues}
