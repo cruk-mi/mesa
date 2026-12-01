@@ -119,6 +119,7 @@ biocViews: Sequencing, DNAMethylation, CpGIsland,
         Coverage, ChIPSeq, ChipOnChip
 Config/testthat/edition: 3
 Config/testthat/start-first: readFragments
-URL: https://github.com/cruk-mi/mesa, https://cruk-mi.github.io/mesa/
+URL: https://bioconductor.org/packages/mesa,
+    https://github.com/cruk-mi/mesa, https://cruk-mi.github.io/mesa/
 BugReports: https://github.com/cruk-mi/mesa/issues
 Config/roxygen2/version: 8.1.0
