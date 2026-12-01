@@ -1,6 +1,6 @@
 Package: mesa
 Title: Methylation Enrichment Sequencing Analysis
-Version: 0.99.11
+Version: 1.1.0
 Authors@R: c(
     person(given = "Simon",
            family = "Pearce",
