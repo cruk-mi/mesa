@@ -1,130 +1,144 @@
 ---
 name: bioc-release-cycle
-description: mesa's three-phase version cadence — open a X.Y.Z.9000 devel section, land work PRs, cut X.Y.(Z+1) — and the post-merge tag and push to Bioconductor (BiocStaging). Use when bumping DESCRIPTION Version, opening or closing a development cycle, renaming a NEWS.md devel heading, or preparing a release, tag or Bioconductor push.
+description: mesa's version cadence after Bioconductor acceptance — land work PRs under "# mesa (unreleased)", bump 1.1.z in its own PR, tag, then push main to upstream devel (git.bioconductor.org); 1.0.z fixes are cherry-picked to RELEASE_3_24. Use when bumping DESCRIPTION Version, renaming the NEWS.md unreleased heading, preparing a release, tag or Bioconductor push, or backporting a fix.
 ---
 
 # mesa release cycle
 
-Every change set runs through three phases. Work PRs sit **between** phases 1 and 3.
+Bioconductor builds a package again only when `Version:` rises, and it rejects four-part
+versions such as `1.1.0.9000`. So every push to Bioconductor needs a new `x.y.z` version.
+`main` always holds an `x.y.z` version.
 
 > **Never bundle a version bump into a work PR.** A bump is always its own branch and its
 > own PR. This is the single rule that matters most here.
 
-## Version convention
+## Version series
 
-Bioconductor pre-submission uses `0.99.z`, becoming `1.0.0` on acceptance. After that,
-**odd minor = devel** (`1.1.z`), **even minor = release** (`1.0.z`). The `.9000` suffix
-marks an open development section.
+| Series | Branch on `upstream` | Where the work happens |
+|---|---|---|
+| `1.1.z` (odd minor) = devel | `devel` | `main` on GitHub |
+| `1.0.z` (even minor) = release | `RELEASE_3_24` | a local branch (see Backports) |
 
-Current series: `0.99.x` (pre-submission).
+Twice a year, the Bioconductor core team bumps `devel` to an even minor, creates the
+`RELEASE_3_YY` branch, then bumps `devel` to the next odd minor. The next release is
+`1.2.0` on `RELEASE_3_25`, and `devel` moves to `1.3.0`. After each release, merge
+`upstream/devel` into `main` through a PR (`sync/bioc-devel`, as in #219), before the next
+push. Check the Bioconductor "Git version control" and "Version numbering" pages first,
+because they may change.
 
-## Phase 1 — open the development section
+## The remote
 
-Branch `chore/bump-version-X.Y.Z.9000` off `main`. **Two commits, in this order.**
-Reference: PR #96 = `59f870b` (commits `d4b0413` then `cad49bd`).
+`upstream` is Bioconductor's git server. Fetch works over HTTPS. A push needs an SSH key
+registered in BiocCredentials, so set the push URL once:
 
-| commit message | change |
-|---|---|
-| `chore(DESCRIPTION): bump version to X.Y.Z.9000` | `DESCRIPTION` `Version:` only |
-| `docs(NEWS): open X.Y.Z.9000 development section` | insert `# mesa X.Y.Z.9000` plus a blank line at the very top of `NEWS.md` |
+```bash
+git remote get-url upstream                       # https://git.bioconductor.org/packages/mesa
+git remote set-url --push upstream git@git.bioconductor.org:packages/mesa
+```
 
-The new `NEWS.md` section starts empty. Work PRs fill it.
+`BiocStaging/mesa` no longer exists. Never use it.
 
-## Phase 2 — the work
+## Phase 1: the work
 
-Each feature/fix PR targets `main` and records its user-visible changes under the
-`# mesa X.Y.Z.9000` heading, **in the same PR that makes the change**. See the NEWS.md section
-of `AGENTS.md` for the entry format. `DESCRIPTION` `Version:` is not touched during this phase.
+Each feature or fix PR targets `main`. It records its user-visible changes under the top
+`# mesa (unreleased)` heading of `NEWS.md`, **in the same PR that makes the change**. If
+that heading is missing (the last bump renamed it), add it above the newest version. See
+the NEWS.md section of `AGENTS.md` for the bullet format. Do not touch `Version:`.
 
-## Phase 3 — cut the release
+## Phase 2: the bump
 
-**Parked findings are filed first.** Every finding listed under **Parked** in the cycle's
-merged PRs has an issue (or is dropped as a duplicate) before the cut.
+**Parked findings are filed first.** Every finding under **Parked** in the merged PRs has
+an issue (or is dropped as a duplicate) before the bump.
 
-After the work PRs merge, branch `chore/bump-version-X.Y.(Z+1)` off `main`. **One commit**,
-`chore(version): bump to X.Y.(Z+1)`. Reference: PR #99 = `b5e80a0` (also `d13bbeb`,
-`61c890a`).
+After the work PRs merge, branch `chore/bump-version-1.1.(z+1)` off `main`. **One commit**,
+`chore(version): bump to 1.1.(z+1)`:
 
-- `DESCRIPTION`: `X.Y.Z.9000` → `X.Y.(Z+1)`
-- `NEWS.md`: rename the heading `# mesa X.Y.Z.9000` → `# mesa X.Y.(Z+1)`
-- Commit body: *"Bump DESCRIPTION Version and rename the NEWS.md devel heading from
-  X.Y.Z.9000 to the X.Y.(Z+1) release, mirroring PR #NN."*
+- `DESCRIPTION`: `1.1.z` → `1.1.(z+1)`
+- `NEWS.md`: rename `# mesa (unreleased)` → `# mesa 1.1.(z+1)`
+- Commit body: *"Bump DESCRIPTION Version and rename the NEWS.md unreleased heading to the
+  1.1.(z+1) release."*
 
-Before committing phase 3, run the full check ladder (see `bioc-check-ladder`) and fix any
-errors or warnings.
+One bump per push to Bioconductor. One bump may cover several merged work PRs, but never
+push the same version twice. Before committing, run the full check ladder (see
+`bioc-check-ladder`) and fix any errors or warnings. Then **stop**: tell the human the
+branch is ready. Tags (`v1.1.(z+1)`) are applied by the human after the merge.
 
-## After each phase
+## Phase 3: tag and push to Bioconductor
 
-**Stop.** Tell the human the branch is ready. Tags (`vX.Y.Z`) are applied by the human
-after merge to `main` — never by an agent.
+Once the bump PR merges, hand the human this checklist:
 
-## After phase 3 merges — tag and push to Bioconductor
-
-A release is not out until Bioconductor has it. Once the phase-3 PR merges, hand the human
-this checklist, and do not open phase 1 until they confirm step 2 is done:
-
-1. **Tag on GitHub.** `origin/main` is now the phase-3 squash commit.
+1. **Tag on GitHub.** `origin/main` is now the bump's squash commit.
 
    ```bash
    git fetch origin
-   git tag -a vX.Y.(Z+1) origin/main -m "mesa X.Y.(Z+1)"
-   git push origin vX.Y.(Z+1)
+   git tag -a v1.1.(z+1) origin/main -m "mesa 1.1.(z+1)"
+   git push origin v1.1.(z+1)
    ```
 
    Pushing the tag starts the `release` workflow (`.github/workflows/release.yml`, about
-   two hours). It checks the tag against `DESCRIPTION` and `NEWS.md`, runs the r-universe
-   Bioconductor build, and publishes the GitHub Release. **Check the run succeeded before
-   step 2**, because that build is the gate Bioconductor's own build would otherwise be:
+   two hours). It checks the tag against `DESCRIPTION` and the top `NEWS.md` heading, runs
+   the r-universe Bioconductor build, and publishes the GitHub Release. **Check the run
+   succeeded before step 2**:
 
    ```bash
-   gh run list --repo cruk-mi/mesa --workflow release.yml --branch vX.Y.(Z+1) --limit 1   # note the run ID
+   gh run list --repo cruk-mi/mesa --workflow release.yml --branch v1.1.(z+1) --limit 1   # note the run ID
    gh run watch <run-id> --repo cruk-mi/mesa --exit-status
-   gh release view vX.Y.(Z+1) --repo cruk-mi/mesa                     # tarball attached
+   gh release view v1.1.(z+1) --repo cruk-mi/mesa                     # tarball attached
    ```
 
    A failed run has published nothing. If a job failed for a transient reason (a runner or
    network error), re-run it: `gh run rerun <run-id> --repo cruk-mi/mesa --failed`.
    Otherwise re-tag. If `verify` fails, the tag is on the wrong commit or the bump is
    incomplete. If `runiverse` or `build` fails, fix it on `main` first. Then move the tag
-   to the right commit (`git tag -f -a vX.Y.(Z+1) <commit> -m …` and
-   `git push -f origin vX.Y.(Z+1)`), which starts a fresh run. Never move a tag while its
+   to the right commit (`git tag -f -a v1.1.(z+1) <commit> -m …` and
+   `git push -f origin v1.1.(z+1)`), which starts a fresh run. Never move a tag while its
    run is still going: that run refuses to publish, and only the new one releases.
 
-2. **Push to Bioconductor.** During review, Bioconductor builds from the `devel` branch of
-   [`BiocStaging/mesa`](https://github.com/BiocStaging/mesa), not from
-   `git.bioconductor.org` (that copy lags behind and is not what the reviewers build). Its
-   `devel` is an ancestor of our `main`, so this is a plain fast-forward. There is no local
-   `devel` branch, so push `main`'s commit to it:
+2. **Push to Bioconductor.** `devel` must be an ancestor of `main`, so this is a plain
+   fast-forward. There is no local `devel` branch, so push `main`'s commit to it:
 
    ```bash
-   # the remote persists in the clone; this adds it only if it is missing (fresh clone)
-   git remote get-url biocstaging >/dev/null 2>&1 ||
-     git remote add biocstaging https://github.com/BiocStaging/mesa.git
-   git fetch biocstaging
-   git merge-base --is-ancestor biocstaging/devel origin/main && echo fast-forward
-   git push biocstaging origin/main:devel
+   git fetch upstream
+   git merge-base --is-ancestor upstream/devel origin/main && echo fast-forward
+   git log --oneline upstream/devel..origin/main      # the commits this push sends
+   git push upstream origin/main:devel
    ```
 
-   HTTPS works with an existing `gh` login that has push access. The version bump triggers
-   a new build, and its report appears on the package's submission issue.
+   If `devel` is not an ancestor, Bioconductor's side has commits `main` lacks (often the
+   core team's version bumps). Do not force. Merge `upstream/devel` into `main` through a
+   `sync/bioc-devel` PR first. The new version starts a build. Its report appears on the
+   Bioconductor build pages for `devel`, not on a GitHub issue.
 
-3. **Then open the next cycle:** phase 1, `X.Y.(Z+1).9000`.
-
-4. **Refresh the roadmap** in #124 (the maintainer's `/mesa-status`). The release's `tag:vX.Y.(Z+1)` check turns its
-   "Cut …" item Done and marks the release as released on the Next steps page and in #124.
+3. **Refresh the roadmap** in #124 (the maintainer's `/mesa-status`). The release's
+   `tag:v1.1.(z+1)` check turns its "Cut …" item Done.
 
 **Pushing to Bioconductor is outward-facing and starts a public build. An agent never does
 it without asking.** Ask the human for explicit permission every time, even when an earlier
-push was approved, and show the exact command and the commits it will send
-(`git log --oneline biocstaging/devel..origin/main`). By default the human runs it.
+push was approved, and show the exact command and the commits it will send. By default the
+human runs it.
 
 Before handing over the checklist, check that the previous release reached Bioconductor
-(`git ls-remote https://github.com/BiocStaging/mesa refs/heads/devel` should be at the
-last `vX.Y.Z` tag), that the tag exists (`git ls-remote --tags origin`), and that it has a
-GitHub Release (`gh release view vX.Y.Z --repo cruk-mi/mesa`; only from v0.99.8 on, since
-earlier tags predate the `release` workflow). If any of these is
-missing, say so first. 0.99.6 went out without its GitHub tag, which was only added when
-0.99.7 was cut.
+(`git ls-remote upstream refs/heads/devel` should match the last `v1.1.z` tag), that the
+tag exists (`git ls-remote --tags origin`), and that it has a GitHub Release
+(`gh release view v1.1.z --repo cruk-mi/mesa`). If any of these is missing, say so first.
+
+## Backports to the release branch
+
+A bug fix for users on the current Bioconductor release goes to `RELEASE_3_24` as `1.0.z`.
+
+1. Land the fix on `main` first, through a normal work PR.
+2. Branch off the release branch, and cherry-pick the merged commit:
+
+   ```bash
+   git fetch upstream
+   git switch -c backport/1.0.(z+1) upstream/RELEASE_3_24
+   git cherry-pick -x <commit-on-main>
+   ```
+
+3. Add a `# mesa 1.0.(z+1)` entry to `NEWS.md`, and bump `DESCRIPTION` to `1.0.(z+1)`, in
+   one commit `chore(version): bump to 1.0.(z+1)`. Run `R CMD check` and `BiocCheck`.
+4. **Stop.** The human pushes: `git push upstream backport/1.0.(z+1):RELEASE_3_24`. Ask
+   every time, as for `devel`. Never open this branch as a PR against `main`.
 
 ## Precedence
 
@@ -133,5 +147,5 @@ release hygiene. **This skill wins.** mesa's cadence is Bioconductor's, not semv
 
 ## Related
 
-Open issue [#97](https://github.com/cruk-mi/mesa/issues/97) tracks automating these two
-bump PRs. If you are working on that issue, this file is the specification.
+Open issue [#97](https://github.com/cruk-mi/mesa/issues/97) tracks automating the bump PRs.
+If you are working on that issue, this file is the specification.
