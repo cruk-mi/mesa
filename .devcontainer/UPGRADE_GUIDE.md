@@ -53,7 +53,7 @@ updated in one file and silently missed in another.
 | Dependency list | `DESCRIPTION` → `Imports` / `Depends` / `Suggests` | `install.R` reads it directly | derived |
 | roxygen2 | `DESCRIPTION` → `Config/roxygen2/version` | `resolve_versions.sh` → `install.R`, `roxygen-drift` CI job | derived |
 | RSPM Ubuntu codename | none, read from `/etc/os-release` in the base image | `install.R` and `.github/actions/setup-mesa` | derived |
-| `system_requirements("ubuntu", …)` | none, `VERSION_ID` from `/etc/os-release` | `.github/actions/setup-mesa` | derived |
+| `system_requirements("ubuntu", …)` | none, `VERSION_ID` from `/etc/os-release` (falls back to `22.04`, the newest `remotes` knows) | `.github/actions/setup-mesa` | derived |
 
 ### The Ubuntu release
 

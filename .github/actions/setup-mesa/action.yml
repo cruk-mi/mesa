@@ -64,7 +64,8 @@ runs:
     - name: Install Linux system dependencies
       shell: bash
       run: |
-        sysreqs=$(Rscript -e 'cat("apt-get update -y && apt-get install -y", paste(gsub("apt-get install -y ", "", remotes::system_requirements("ubuntu", Sys.getenv("UBUNTU_VERSION"))), collapse = " "))')
+        sysreqs=$(Rscript -e 'sysreq <- function(os) { v <- Sys.getenv("UBUNTU_VERSION"); tryCatch(remotes::system_requirements(os, v), error = function(e) remotes::system_requirements(os, "22.04")) }; cat("apt-get update -y && apt-get install -y", paste(gsub("apt-get install -y ", "", sysreq("ubuntu")), collapse = " "))')
+        ## remotes lists only Ubuntu releases up to 22.04; newer ones fall back to it.
         echo $sysreqs
         sudo -s eval "$sysreqs"
         sudo apt-get install -y nginx
