@@ -64,8 +64,8 @@ say which checks did not run. The `bioc-check-ladder` skill says where each one 
 
 ## NEWS.md
 
-Every user-visible change gets a bullet under the top `# mesa X.Y.Z.9000` heading, in the
-same PR as the change.
+Every user-visible change gets a bullet under the top `# mesa (unreleased)` heading, in the
+same PR as the change. If the heading is missing, add it above the newest version.
 
 - File each bullet under a category heading (`## Bug fixes`, `## New features`,
   `## Documentation`, `## Testing`, `## Infrastructure`, `## Style`).
@@ -90,7 +90,7 @@ version.
 
 - Branch off `main` (`feat/`, `fix/`, `docs/`, `test/`, `refactor/`, `chore/`). Never commit
   or push to `main`, delete tags or rewrite published history. Never push to Bioconductor
-  (`BiocStaging/mesa`): the maintainer does that.
+  (the `upstream` remote, git.bioconductor.org): the maintainer does that.
 - One issue per branch and PR. Put anything else you notice in the PR's **Parked** section
   instead of fixing it.
 - [Conventional Commits](https://www.conventionalcommits.org):

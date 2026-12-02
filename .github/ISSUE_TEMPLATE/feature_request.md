@@ -23,5 +23,5 @@ labels: ["enhancement", "agent-ready"]
 - [ ] roxygen complete (`@param`, `@return`, runnable `@examples`, `@seealso`); `man/` and
       `NAMESPACE` regenerated with `roxygen2::roxygenise()`, never hand-edited
 - [ ] Test(s) added; `devtools::check()` + `BiocCheck::BiocCheck(".")` clean
-- [ ] `NEWS.md` updated under the current `# mesa X.Y.Z.9000` heading
+- [ ] `NEWS.md` updated under the current `# mesa (unreleased)` heading
 - [ ] No new dependency added without prior agreement
