@@ -52,20 +52,15 @@ updated in one file and silently missed in another.
 | Bioconductor version | derived from R via `bioconductor.org/config.yaml` | the same resolver | derived (optional pin in `versions.env`) |
 | Dependency list | `DESCRIPTION` → `Imports` / `Depends` / `Suggests` | `install.R` reads it directly | derived |
 | roxygen2 | `DESCRIPTION` → `Config/roxygen2/version` | `resolve_versions.sh` → `install.R`, `roxygen-drift` CI job | derived |
-| RSPM Ubuntu codename (`noble`) | none — tracks the Bioc base image's Ubuntu | hardcoded in `check-bioc.yml` and `.devcontainer/install.R` | **duplicated — update both** |
-| `system_requirements("ubuntu", "20.04")` | none — same base-image Ubuntu | `check-bioc.yml` (sysreqs step) | **out of step with `noble` (24.04) — see below** |
+| RSPM Ubuntu codename | none, read from `/etc/os-release` in the base image | `install.R` and `.github/actions/setup-mesa` | derived |
+| `system_requirements("ubuntu", …)` | none, `VERSION_ID` from `/etc/os-release` (falls back to `22.04`, the newest `remotes` knows) | `.github/actions/setup-mesa` | derived |
 
-### The two Ubuntu values disagree
+### The Ubuntu release
 
-`check-bioc.yml` names the base image's Ubuntu twice, and they currently say different
-things: the RSPM URL uses `noble` (24.04) while the system-requirements step asks for
-`20.04`. That step resolves apt packages for the wrong release. It has not broken the build
-— the Bioconductor base image already carries most system libraries — but it will silently
-resolve the wrong package set for anything new.
-
-When the base image's Ubuntu changes, **both** must change, and they should agree with each
-other. Neither is derivable from `DESCRIPTION`, because Ubuntu tracks the Docker base image
-rather than the R version.
+The Ubuntu codename (for the RSPM binary repository) and version (for
+`system_requirements()`) are read from `/etc/os-release` at run time, so they always match
+the container. Never hardcode them: binaries built for another Ubuntu can fail to load
+(`libxml2.so.2: cannot open shared object file`).
 
 ### roxygen2
 
@@ -165,11 +160,6 @@ bash .devcontainer/resolve_versions.sh
 > **CI and the image build need no edits.** `check-bioc.yml` and
 > `build-image.yml` both call `resolve_versions.sh`, so they pick up the new
 > versions automatically once DESCRIPTION is updated.
->
-> **RSPM Ubuntu codename:** the only value still hardcoded is the `rspm` URL
-> codename (`noble`) in `check-bioc.yml` and `install.R`. It tracks the Bioc
-> Docker base image's Ubuntu version, not the R/Bioc version. Only change it if
-> the base image changed Ubuntu (focal = 20.04, jammy = 22.04, noble = 24.04).
 
 ---
 

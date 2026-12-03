@@ -49,8 +49,16 @@ message(sprintf("✅ Bioconductor version: %s", BiocManager::version()))
 # (RSPM) provides pre-built Linux binaries first — critical for fast
 # builds (avoids compiling from source) — then the Bioc + CRAN repos
 # for the pinned Bioc version so every declared dependency is found.
+# The Ubuntu codename comes from the base image, never hardcoded: a base
+# image on a newer Ubuntu would otherwise get binaries built for an older one.
+osRelease <- readLines("/etc/os-release")
+codename <- sub("^VERSION_CODENAME=", "",
+    grep("^VERSION_CODENAME=", osRelease, value = TRUE))
+stopifnot(length(codename) == 1L, nzchar(codename))
+message(sprintf("✅ Ubuntu codename: %s", codename))
 options(repos = c(
-  RSPM = "https://packagemanager.posit.co/cran/__linux__/noble/latest",
+  RSPM = sprintf(
+    "https://packagemanager.posit.co/cran/__linux__/%s/latest", codename),
   BiocManager::repositories()
 ))
 

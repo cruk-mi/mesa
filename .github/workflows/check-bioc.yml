@@ -64,7 +64,6 @@ env:
   cache-version: 'cache-v4'
   ## Shared by every R job below.
   R_REMOTES_NO_ERRORS_FROM_WARNINGS: true
-  RSPM: "https://packagemanager.posit.co/cran/__linux__/noble/latest"
   NOT_CRAN: true
   TZ: UTC
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
