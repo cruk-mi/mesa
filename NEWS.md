@@ -1,3 +1,18 @@
+# mesa 1.1.0
+
+Development series for Bioconductor 3.25.
+
+## Documentation
+- Update the README for the Bioconductor release: install with
+  `BiocManager::install("mesa")`, enable the Bioconductor badges, and point to
+  `citation("mesa")`. Add the Bioconductor page to `URL:`
+  ([#109](https://github.com/cruk-mi/mesa/issues/109),
+  [PR #220](https://github.com/cruk-mi/mesa/pull/220)).
+
+# mesa 1.0.0
+
+First Bioconductor release (3.24). Same code as 0.99.11.
+
 # mesa 0.99.11
 
 ## Bug fixes

@@ -4,21 +4,14 @@
 [![R-CMD-check-bioc](https://github.com/cruk-mi/mesa/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/cruk-mi/mesa/actions/workflows/check-bioc.yml)
 [![Codecov test coverage](https://codecov.io/gh/cruk-mi/mesa/branch/main/graph/badge.svg)](https://app.codecov.io/gh/cruk-mi/mesa)
 [![License: GPL (>= 2)](https://img.shields.io/badge/license-GPL%20(%3E%3D%202)-blue.svg)](https://www.gnu.org/licenses/gpl-2.0)
-[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
-<!-- badges: end -->
-
-<!--
-Bioconductor shields. These 404 until mesa is accepted and appears in the
-Bioconductor repository at 1.0, so they stay commented out until then.
-Tracked in issue #109.
-
+[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![BioC release](https://bioconductor.org/shields/build/release/bioc/mesa.svg)](https://bioconductor.org/checkResults/release/bioc-LATEST/mesa)
 [![BioC devel](https://bioconductor.org/shields/build/devel/bioc/mesa.svg)](https://bioconductor.org/checkResults/devel/bioc-LATEST/mesa)
 [![Platforms](https://bioconductor.org/shields/availability/devel/mesa.svg)](https://bioconductor.org/packages/devel/bioc/html/mesa.html)
 [![Downloads](https://bioconductor.org/shields/downloads/release/mesa.svg)](https://bioconductor.org/packages/stats/bioc/mesa/)
 [![Support posts](https://bioconductor.org/shields/posts/mesa.svg)](https://support.bioconductor.org/tag/mesa)
 [![Years in BioC](https://bioconductor.org/shields/years-in-bioc/mesa.svg)](https://bioconductor.org/packages/release/bioc/html/mesa.html)
--->
+<!-- badges: end -->
 
 ## Overview
 mesa is an R package for Methylation Enrichment Sequencing Analysis, to investigate sequencing data that has been enriched for regions of CG methylation. 
@@ -30,8 +23,8 @@ This package has been used in two published papers, in [Nature Cancer](https://w
 
 Development was undertaken internally between September 2022 and March 2024; these commits are now incorporated into this repository. This has involved an extensive rewriting of the package functions, with many function names changing, see [the NEWS.md file for all the details](NEWS.md).
 
-The package is under active development. It has been submitted to Bioconductor
-and is under review.
+mesa is available from [Bioconductor](https://bioconductor.org/packages/mesa)
+(release 3.24, version 1.0.0). It is under active development.
 
 ### How the package fits together
 
@@ -43,33 +36,31 @@ takes as its input. Each box below names the file in `R/` that implements it.
 
 ## Install the package
 
-**Manual installation:**
+Install the release version from Bioconductor:
 
 ```r
-# 1. Install BiocManager if needed
 if (!requireNamespace("BiocManager", quietly = TRUE))
   install.packages("BiocManager")
 
-# 2. Set Bioconductor to the correct version for your R
-BiocManager::install(ask = FALSE)
+BiocManager::install("mesa")
 
-# 3. Install mesa
-BiocManager::install("cruk-mi/mesa", dependencies = TRUE)
-
-# 4. Verify everything is consistent
+# Verify everything is consistent
 BiocManager::valid()
 ```
 
 **Development version:**
 
-To install the latest development version directly from GitHub:
+The Bioconductor development version (needs the matching R-devel):
 ```r
-install.packages("devtools")
-devtools::install_github("cruk-mi/mesa")
+BiocManager::install("mesa", version = "devel")
 ```
 
-> ⚠️ The development version may be unstable. Use the installer script above
-> for a validated installation.
+The latest code from GitHub:
+```r
+BiocManager::install("cruk-mi/mesa", dependencies = TRUE)
+```
+
+> ⚠️ The development version may be unstable.
 
 ## Quick start
 
@@ -145,7 +136,7 @@ The same articles are available from R once the package is installed, via
 ## Citation
 
 mesa underpins the analysis in two published papers. If you use it, please cite
-whichever is applicable to your work:
+whichever is applicable to your work. `citation("mesa")` prints both:
 
 > Chemi F, Pearce SP, Clipson A, *et al.* (2022). cfDNA methylome profiling for
 > detection and subtyping of small cell lung cancers. *Nature Cancer* **3**(10),
