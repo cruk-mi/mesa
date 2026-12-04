@@ -16,15 +16,16 @@ and MeDIP-seq data. It is in Bioconductor pre-submission (`0.99.z`), so it must 
 devtools::load_all()                 # run code against the working tree
 devtools::test()                     # all tests
 devtools::test(filter = "^{name}")   # tests/testthat/test-{name}.R
+devtools::test_active_file("R/{name}.R")  # one file: cheapest while editing
 devtools::document()                 # regenerate man/ and NAMESPACE
 devtools::check()                    # R CMD check
 BiocCheck::BiocCheck(".")            # Bioconductor checks
 covr::package_coverage()             # coverage, target >= 80 %
 ```
 
-Run R with `Rscript -e "..."`. Not every machine can run the whole list, because
-`DESCRIPTION` needs a recent R. Use the devcontainer or CI when a check can't run here, and
-say which checks did not run. The `bioc-check-ladder` skill says where each one works.
+Use an R REPL tool when one is available. Otherwise run R with `Rscript -e "..."`. Not
+every machine can run the whole list, because `DESCRIPTION` needs a recent R. Use the
+devcontainer or CI when a check can't run here, and say which checks did not run. The `bioc-check-ladder` skill says where each one works.
 
 ## Code style
 
@@ -47,6 +48,9 @@ say which checks did not run. The `bioc-check-ladder` skill says where each one 
 
 - `testthat` 3rd edition, in `tests/testthat/`. Every new function gets a test, and every
   bug fix gets a regression test.
+- Put a new test next to similar ones. Keep code outside `test_that()` in helpers.
+  Prefer specific expectations to `expect_true()`/`expect_false()`. Use
+  `expect_snapshot()` for error text that has no error class.
 - Reuse the fixtures in `tests/testthat/helper-fixtures.R`. Guard heavy annotation packages
   with `skip_if_not_installed()`. The `mesa-tests` skill has the details.
 
@@ -57,6 +61,7 @@ say which checks did not run. The `bioc-check-ladder` skill says where each one 
   The title and description are implicit (the first line and the paragraph after it), so
   don't add `@title`/`@description`. Add `@seealso` for related functions, and use
   `\dontrun{}` only when an example needs the network or files that aren't shipped.
+- Internal helpers get `@noRd`.
 - `man/*.Rd` and `NAMESPACE` are generated: never edit them by hand. Regenerate them with
   the roxygen2 version pinned in `DESCRIPTION` (`Config/roxygen2/version`). Another version
   rewrites every page, and CI fails on the drift.
@@ -103,7 +108,8 @@ version.
   `gh pr create --body-file` skips it. When the scope changes, rewrite the body to match
   the diff instead of appending an "Update:" note.
 - Before opening an issue, search for one that already exists
-  (`gh issue list --repo cruk-mi/mesa`).
+  (`gh issue list --repo cruk-mi/mesa`). Read the whole thread with
+  `gh issue view N --comments`.
 
 ## Attribution
 
