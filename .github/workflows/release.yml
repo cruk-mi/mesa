@@ -1,7 +1,7 @@
 ## Release CD for mesa.
 ##
-## Triggered by pushing a `vX.Y.Z` tag, which is the last step of phase 3 of
-## the release cycle described in the contributor guide.
+## Triggered by pushing a `vX.Y.Z` tag, which is the last step of the version
+## bump in the release cycle described in the contributor guide.
 ##
 ## Tags are cut for every release (v0.99.7 is the latest), but the newest
 ## GitHub Release is v0.5.1 (March 2024) - nothing built a release
@@ -99,7 +99,7 @@ jobs:
   ## r-universe.dev; it only builds and checks.
   ##
   ## This is deliberately NOT on the pull-request path - the equivalent
-  ## biocstaging run for mesa 0.99.6 took 1h30m of wall clock.
+  ## Bioconductor build for mesa 0.99.6 took 1h30m of wall clock.
   ##
   ## Note that `@v3` is r-universe's default BRANCH, not a tag (their only
   ## tags are v1-final and v2-final), so it moves. That is the reference their

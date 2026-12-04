@@ -26,7 +26,7 @@ library(mesa)
 - [ ] Root cause fixed with the smallest diff
 - [ ] Regression test added (fails before, passes after)
 - [ ] `devtools::check()` and `BiocCheck::BiocCheck(".")` clean
-- [ ] `NEWS.md` updated under the current `# mesa X.Y.Z.9000` heading
+- [ ] `NEWS.md` updated under the current `# mesa (unreleased)` heading
 
 ## Session info
 <details><summary><code>sessionInfo()</code></summary>

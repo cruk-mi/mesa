@@ -27,7 +27,7 @@ flowchart LR
 | [`.claude/.gitignore`](.gitignore) | git | always | Keeps personal files out of the repo: `settings.local.json`, `state/`, `worktrees/` |
 | [`.claude/skills/bioc-check-ladder/`](skills/bioc-check-ladder/SKILL.md) | Claude Code | when verifying work | Where `devtools::test`, `R CMD check`, BiocCheck and coverage can run, and how to set up a Mac for them |
 | [`…/setup-r-toolchain.R`](skills/bioc-check-ladder/setup-r-toolchain.R) | you or the agent | once per machine | Installs the resolved Bioconductor release, mesa's dependencies, the check tools and the pinned roxygen2 |
-| [`.claude/skills/bioc-release-cycle/`](skills/bioc-release-cycle/SKILL.md) | Claude Code | version bumps, releases | The three-phase `X.Y.Z.9000` → `X.Y.(Z+1)` cycle, tagging and the Bioconductor push |
+| [`.claude/skills/bioc-release-cycle/`](skills/bioc-release-cycle/SKILL.md) | Claude Code | version bumps, releases | Work under `# mesa (unreleased)`, a bump PR per push, tagging, the push to `upstream` devel and `RELEASE_3_24` backports |
 | [`.claude/skills/mesa-tests/`](skills/mesa-tests/SKILL.md) | Claude Code | writing or fixing tests | The cached qseaSet fixtures, the long-check gate and skip guards |
 | [`.claude/README.md`](README.md) | people | any time | This page |
 

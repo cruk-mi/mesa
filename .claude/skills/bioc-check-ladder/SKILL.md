@@ -82,8 +82,8 @@ do not regenerate `man/` from such a machine. Then:
 
 ```bash
 R CMD build .
-R CMD check --no-manual mesa_0.99.6.9000.tar.gz
-Rscript -e 'BiocCheck::BiocCheck("mesa_0.99.6.9000.tar.gz")'
+R CMD check --no-manual mesa_1.1.0.tar.gz
+Rscript -e 'BiocCheck::BiocCheck("mesa_1.1.0.tar.gz")'
 ```
 
 ### The five things that actually bite on macOS
@@ -131,9 +131,9 @@ Recurring ones in this package:
   package file gets flagged. Agent config (`CLAUDE.md`, `AGENTS.md`, `.claude/`) must stay
   in `.Rbuildignore`.
 - **Coverage below 80 %** — see `mesa-tests`.
-- **`Invalid package Version`** — BiocCheck rejects the four-part devel form
-  `X.Y.Z.9000`. **Expected while a devel section is open**; it clears when the cycle is
-  cut. Do not "fix" it by changing the version. See `bioc-release-cycle`.
+- **`Invalid package Version`** — BiocCheck rejects a four-part version such as
+  `X.Y.Z.9000`. `main` always holds an `x.y.z` version, so this is a real error: do not
+  add a `.9000` suffix. See `bioc-release-cycle`.
 - **`Consider shorter lines` / `Consider multiples of 4 spaces`** — hits in
   `man/*.Rd` and `NAMESPACE` are **expected**. They began when PR #105 moved to
   roxygen2 8.1.0 (before it, with `RoxygenNote`, there were none); do not revert
