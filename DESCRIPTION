@@ -31,15 +31,7 @@ Authors@R: c(
     person(given = "Cancer Research UK National Biomarker Centre", 
            role = c("cph", "fnd"))
            )
-Description: mesa is an R package for the analysis of methylation enrichment 
-sequencing data, including MeDIP-seq (methylated DNA immunoprecipitation 
-sequencing) and MBD-seq (methyl-CpG binding domain protein enriched sequencing). 
-Building upon the qsea package, which provides a statistical framework for 
-estimating absolute DNA methylation levels in genomic windows, mesa provides an 
-integrated, streamlined framework for data processing, manipulation, analysis 
-and visualisation. Key features include tidyverse-compatible manipulation of 
-qseaSet objects, streamlined differential methylation analysis, and additional 
-tools for quality control and exploratory analysis. 
+Description: mesa is an R package for the analysis of methylation enrichment sequencing data, including MeDIP-seq (methylated DNA immunoprecipitation sequencing) and MBD-seq (methyl-CpG binding domain protein enriched sequencing). Building upon the qsea package, which provides a statistical framework for estimating absolute DNA methylation levels in genomic windows, mesa provides an integrated, streamlined framework for data processing, manipulation, analysis and visualisation. Key features include tidyverse-compatible manipulation of qseaSet objects, streamlined differential methylation analysis, and additional tools for quality control and exploratory analysis. 
 License: GPL (>=2)
 Encoding: UTF-8
 LazyData: true
