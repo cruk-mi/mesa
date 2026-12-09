@@ -145,17 +145,11 @@ The same articles are available from R once the package is installed, via
 
 ## Citation
 
-mesa underpins the analysis in two published papers. If you use it, please cite
-whichever is applicable to your work. `citation("mesa")` prints both:
+Please cite the following paper, which was the first paper to use mesa::
 
 > Chemi F, Pearce SP, Clipson A, *et al.* (2022). cfDNA methylome profiling for
 > detection and subtyping of small cell lung cancers. *Nature Cancer* **3**(10),
 > 1260-1270. <https://doi.org/10.1038/s43018-022-00415-9>
-
-> Conway A-M, Pearce SP, Clipson A, *et al.* (2024). A cfDNA methylation-based
-> tissue-of-origin classifier for cancers of unknown primary. *Nature
-> Communications* **15**, 3292.
-> <https://doi.org/10.1038/s41467-024-47195-7>
 
 ## Contributing and support
 
